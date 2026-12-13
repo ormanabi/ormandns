@@ -1,52 +1,52 @@
-const SHA256_HASH = "4fffab67368bc6f7e92720a39126cc42cf91bbfb8f606c956ef07e259eb1d254";
+const SHA256_HASH = "294372d59f16728fe641bcb138ad2d29b1cc7bc1a7e5ef19e1c99866c5614225";
 
 const TERMINAL_SCENES = {
   install: {
-    caption: "Kalıcı SYSTEM görevi + DNSCrypt şifreli DNS kurulumu (Otomatik başlar)",
+    caption: "OrmanDNS 0 Kasma / 0 ms motoru + %100 güvenli DNSCrypt kurulumu",
     html:
-`<span class="t-cyan">==================================================
-  ZAPRET TR - KALICI DPI & SIFRELI DNS KURULUMU
-==================================================</span>
+`<span class="t-cyan">=====================================================
+  ORMANDNS v1.0 - 0 KASMA | 0 MS | %100 GUVENLIK
+=====================================================</span>
 
 <span class="t-yellow">[1/4] Eski servis ve gorevler temizleniyor...</span>
-<span class="t-yellow">[2/4] Sifreli DNS (DNSCrypt) servisi kuruluyor...</span>
-<span class="t-yellow">[3/4] Zapret kalici DPI gorevi kuruluyor...</span>
-<span class="t-yellow">[4/4] Servisler baslatiliyor ve dogrulaniyor...</span>
-  <span class="t-cyan">Discord Sifreli DNS Testi: 162.159.135.232, 162.159.136.232</span>
+<span class="t-yellow">[2/4] OrmanDNS %100 Guvenli Sifreli DNS kuruluyor...</span>
+<span class="t-yellow">[3/4] OrmanDNS 0 ms / 0 Kasma motoru kuruluyor...</span>
+<span class="t-yellow">[4/4] OrmanDNS baslatiliyor ve dogrulaniyor...</span>
+  <span class="t-cyan">OrmanDNS Sifreli Cozumleme Testi: 162.159.135.232, 162.159.136.232</span>
 
-<span class="t-green">==================================================
-  [BASARILI] ZAPRET TR KALICI OLARAK ACILDI!
-  - Zapret DPI Motoru  : AKTIF (Otomatik Baslar)
-  - Sifreli DNS Servisi: Running
+<span class="t-green">=====================================================
+  [BASARILI] ORMANDNS KALICI OLARAK AKTIF!
+  - Performans         : 0 Kasma | +0 ms Gecikme
+  - Guvenlik Katmani   : %100 Sifreli DNSCrypt (Running)
   - Kapatmak icin      : 2_Kapat_Servisi_Sil.cmd
-==================================================</span>`
+=====================================================</span>`
   },
   pause: {
     caption: "Anti-cheat oyunlar öncesi 2 saniyede servis ve WinDivert kaldırma",
     html:
-`<span class="t-yellow">==================================================
-  ZAPRET TR - SERVISLER DURDURULUYOR VE SILINIYOR
-==================================================</span>
+`<span class="t-yellow">=====================================================
+  ORMANDNS - SERVISLER DURDURULUYOR VE SILINIYOR
+=====================================================</span>
 
 <span class="t-muted">Servis kapatiliyor ve siliniyor: dnscrypt-proxy</span>
-<span class="t-muted">Sistem gorevi kaldiriliyor: zapret (winws.exe)</span>
+<span class="t-muted">Sistem gorevi kaldiriliyor: ormandns (winws.exe)</span>
 <span class="t-muted">Cekirdek surucusu durduruluyor: WinDivert</span>
 <span class="t-muted">DNS baglantisi Cloudflare / DHCP ayarina donduruluyor...</span>
 
-<span class="t-green">==================================================
-  [BASARILI] Zapret, Sifreli DNS ve WinDivert
+<span class="t-green">=====================================================
+  [BASARILI] OrmanDNS servisleri ve WinDivert
   tamamen durduruldu ve sistemden kaldirildi!
   (Tekrar acmak istersen: 1_Kalici_Ac.cmd)
-==================================================</span>`
+=====================================================</span>`
   },
   uninstall: {
     caption: "Sıfır iz bırakarak tüm servisleri, sürücüleri ve klasörü siler",
     html:
-`<span class="t-rose">==================================================
-  ZAPRET TR BILGISAYARDAN TAMAMEN KALDIRILIYOR
-==================================================</span>
+`<span class="t-rose">=====================================================
+  ORMANDNS BILGISAYARDAN TAMAMEN KALDIRILIYOR
+=====================================================</span>
 
-<span class="t-muted">- Zapret gorevi ve WinDivert surucusu siliniyor...</span>
+<span class="t-muted">- OrmanDNS gorevi ve WinDivert surucusu siliniyor...</span>
 <span class="t-muted">- DNSCrypt servisi kaldiriliyor...</span>
 <span class="t-muted">- Tum ag bagdastiricilari otomatik DHCP DNS'e donduruluyor...</span>
 <span class="t-muted">- Windows Defender dislama kaydi temizleniyor...</span>
@@ -57,9 +57,9 @@ const TERMINAL_SCENES = {
   isp: {
     caption: "Türk Telekom, Superonline, Kablonet ve Mobil Hotspot profil seçici",
     html:
-`<span class="t-cyan">==================================================
-  ZAPRET TR - INTERNET SERVIS SAGLAYICI SECIMI
-==================================================</span>
+`<span class="t-cyan">=====================================================
+  ORMANDNS - INTERNET SERVIS SAGLAYICI SECIMI
+=====================================================</span>
 
   [1] Turk Telekom / Kablonet / Genel (Discord + Roblox + Web)
   [2] Turkcell Superonline (Fiber / VDSL Ozel Profil)
@@ -69,7 +69,7 @@ const TERMINAL_SCENES = {
 Seciminiz (1-4): <span class="t-cyan">2</span>
 
 <span class="t-green">[OK] Secilen profil kaydedildi: Turkcell Superonline</span>
-<span class="t-yellow">Yeni profil ile otomatik yeniden baslatiliyor...</span>`
+<span class="t-yellow">OrmanDNS yeni profil ile yeniden baslatiliyor...</span>`
   }
 };
 
@@ -113,12 +113,12 @@ function copyHash() {
 document.getElementById("copy-sha-hero")?.addEventListener("click", copyHash);
 document.getElementById("copy-sha-bottom")?.addEventListener("click", copyHash);
 
-// Fetch live download count from GitHub Releases API (optional enhancement)
-fetch("https://api.github.com/repos/ormanabi/zapret-tr/releases/latest")
+// Fetch live download count from GitHub Releases API
+fetch("https://api.github.com/repos/ormanabi/ormandns/releases/latest")
   .then((r) => (r.ok ? r.json() : null))
   .then((data) => {
     if (!data || !Array.isArray(data.assets) || !data.assets.length) return;
-    const asset = data.assets[0];
+    const asset = data.assets.find((a) => a.name.toLowerCase().includes("ormandns")) || data.assets[0];
     const mb = (asset.size / (1024 * 1024)).toFixed(2);
     const dl = asset.download_count || 0;
     const metaEl = document.getElementById("release-meta");

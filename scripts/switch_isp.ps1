@@ -2,9 +2,9 @@ $ErrorActionPreference = 'Continue'
 $binDir = $PSScriptRoot
 $presetFile = Join-Path $binDir "active_preset.txt"
 
-Write-Host "==================================================" -ForegroundColor Cyan
-Write-Host "  ZAPRET TR - INTERNET SERVIS SAGLAYICI SECIMI" -ForegroundColor Cyan
-Write-Host "==================================================" -ForegroundColor Cyan
+Write-Host "=====================================================" -ForegroundColor Cyan
+Write-Host "  ORMANDNS - INTERNET SERVIS SAGLAYICI SECIMI" -ForegroundColor Cyan
+Write-Host "=====================================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "  [1] Turk Telekom / Kablonet / Genel (Varsayilan - Discord + Roblox + Web)" -ForegroundColor White
 Write-Host "  [2] Turkcell Superonline (Fiber / VDSL Ozel Profil)" -ForegroundColor White
@@ -35,6 +35,6 @@ switch ($secim) {
 Set-Content -LiteralPath $presetFile -Value $argsVal -Encoding ASCII
 Write-Host ""
 Write-Host "[OK] Secilen profil kaydedildi: $name" -ForegroundColor Green
-Write-Host "Yeni profil ile yeniden kuruluyor..." -ForegroundColor Yellow
+Write-Host "OrmanDNS yeni profil ile yeniden baslatiliyor..." -ForegroundColor Yellow
 Write-Host ""
 & (Join-Path $binDir "install_service.ps1")
