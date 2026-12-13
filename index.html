@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zapret TR — Kalıcı ama Tek Tıkla Silinebilir DPI & Şifreli DNS Sistemi</title>
+  <meta name="description" content="Türkiye İSS'leri için sıfır hız kaybı ve +0 ms ping ile çalışan, kalıcı ama tek tıkla kapatılıp silinebilen açık kaynak DPI & DNSCrypt çözümü. Discord, Roblox ve tüm web anında açık." />
+  <meta property="og:title" content="Zapret TR — VPN Yok. Ping Yok. Sınır Yok." />
+  <meta property="og:description" content="Windows 10 & 11 (24H2) uyumlu, kalıcı ama tek tıkla silinebilen DPI & DNSCrypt sistemi. 110+ banka, e-Devlet ve oyun beyaz listesiyle güvenli." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="network-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span>ZAPRET TR</span>
+        <span class="version-pill">v1.0.0</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#ozellikler">Özellikler</a></li>
+        <li><a href="#kurulum">Kurulum</a></li>
+        <li><a href="#karsilastirma">Karşılaştırma</a></li>
+        <li><a href="#iss-uyumluluk">İSS Profilleri</a></li>
+        <li><a href="#sss">SSS</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://github.com/ormanabi/zapret-tr" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://github.com/ormanabi/zapret-tr/releases/download/v1.0.0/Zapret-TR-v1.0.zip" class="btn btn-primary btn-sm">
+          İndir (.ZIP)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span>Windows 10 & 11 (24H2 Uyumlu) • Açık Kaynak • %0 Hız Kaybı</span>
+          </div>
+
+          <h1>
+            VPN Yok. Ping Yok.<br />
+            <span class="gradient-text">Kalıcı ama Tek Tıkla Silinebilir</span> DPI Sistemi.
+          </h1>
+
+          <p class="hero-lead">
+            Türkiye internet servis sağlayıcılarındaki DPI paket engellerini ve <code>195.175.254.2</code> şeffaf DNS yakalamasını kendi hattının saf hızında aş. Bilgisayar açıldığında arka planda penceresiz başlar; istediğin an 2 saniyede kapatılır veya iz bırakmadan kaldırılır.
+          </p>
+
+          <div class="hero-cta">
+            <a href="https://github.com/ormanabi/zapret-tr/releases/download/v1.0.0/Zapret-TR-v1.0.zip" class="btn btn-primary btn-lg" id="hero-download-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Paketi İndir</span>
+              <span class="btn-sub" id="release-meta">v1.0 • 6.24 MB</span>
+            </a>
+
+            <a href="https://github.com/ormanabi/zapret-tr/releases/latest" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+              Sürüm Notları
+            </a>
+          </div>
+
+          <div class="meta-bar">
+            <button type="button" class="hash-chip" id="copy-sha-hero" title="SHA-256 doğrulama kodunu kopyala">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>SHA-256: 4fffab67...1d254</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+            <span>Kurulumsuz Taşınabilir ZIP • 64-bit Windows</span>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal Preview -->
+        <div class="terminal-card">
+          <div class="terminal-header">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <div class="terminal-title">Administrator: Zapret-TR Kontrol Paneli</div>
+            <div style="width:36px"></div>
+          </div>
+
+          <div class="script-tabs" role="tablist">
+            <button type="button" class="script-tab active" data-mode="install">
+              <span>▶</span> 1_Kalici_Ac.cmd
+            </button>
+            <button type="button" class="script-tab" data-mode="pause">
+              <span>⏸</span> 2_Kapat_Servisi_Sil.cmd
+            </button>
+            <button type="button" class="script-tab" data-mode="uninstall">
+              <span>✕</span> 3_Tamamen_Kaldir.cmd
+            </button>
+            <button type="button" class="script-tab" data-mode="isp">
+              <span>⚙</span> 4_ISS_Modu_Degistir.cmd
+            </button>
+          </div>
+
+          <div class="terminal-body" id="terminal-output"></div>
+
+          <div class="terminal-footer">
+            <span id="terminal-caption">Paketteki 4 hazır araca tıklayarak çalışma mantığını incele</span>
+            <span class="tag-ok">Otomatik UAC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <div class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value emerald">+0 ms</div>
+          <div class="metric-label">Sıfır Ek Gecikme (Ping)</div>
+          <div class="metric-desc">Trafik uzak bir VPN sunucusuna gitmez; doğrudan kendi internet hattından çıkar.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">%100</div>
+          <div class="metric-label">Tam Hat Hızı</div>
+          <div class="metric-desc">1000 Mbps fiber dahil indirme, 4K yayın ve Discord ekran paylaşımında hız düşmez.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value emerald">TCP + UDP</div>
+          <div class="metric-label">Ses & Oyun Portları</div>
+          <div class="metric-desc">Web (80/443), QUIC, Discord Ses/Yayın ve Roblox sunucu portlarını (49152-65535) açar.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">110+</div>
+          <div class="metric-label">Akıllı Beyaz Liste</div>
+          <div class="metric-desc">Bankalar, e-Devlet (gov.tr), üniversiteler (edu.tr), Steam ve Valorant trafiğine dokunmaz.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bento Features -->
+    <section id="ozellikler">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Sistem Mimarisi</span>
+          <h2>Neden Standart DPI Araçlarından Çok Daha Sorunsuz?</h2>
+          <p>Windows 11 24H2 servis hataları, Türkçe kullanıcı adı sorunları, İSS DNS zehirlemesi ve anti-cheat çakışmaları tek pakette çözüldü.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card span-2">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Çift Katmanlı Motor: Zapret DPI + DNSCrypt Şifreleme</h3>
+            <p>
+              Türkiye'deki İSS'ler yalnızca SNI paket incelemesi (DPI) yapmakla kalmaz; standart <code>1.1.1.1</code> veya <code>8.8.8.8</code> DNS sorgularını dahi yolda yakalayıp <code>195.175.254.2</code> engel sayfasına yönlendirir. Zapret TR, arka planda <strong>DNSCrypt-Proxy</strong> ile tüm DNS trafiğini şifrelerken <strong>winws (fake + disorder2 + md5sig)</strong> motoruyla TCP/UDP DPI filtrelerini aşar.
+            </p>
+          </div>
+
+          <div class="bento-card">
+            <div class="feature-icon amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Anti-Cheat Dostu Kapatma</h3>
+            <p>
+              Kernel anti-cheat kullanan bir oyuna girmeden önce <code>2_Kapat_Servisi_Sil.cmd</code>'ye çift tıkla: <code>WinDivert</code> sürücüsü 2 saniyede bellekten tamamen kaldırılır ve DNS güvenle normale döner.
+            </p>
+          </div>
+
+          <div class="bento-card">
+            <div class="feature-icon cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>Penceresiz Kalıcı SYSTEM Görevi</h3>
+            <p>
+              Klasik servis kurulumlarının Windows 11 24H2'de verdiği <em>"Sistem belirtilen dosyayı bulamıyor"</em> hatasını önlemek için doğru çalışma diziniyle <code>SYSTEM</code> başlangıç görevi olarak çalışır; görev çubuğunda siyah pencere bırakmaz.
+            </p>
+          </div>
+
+          <div class="bento-card span-2">
+            <div class="feature-icon indigo">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Bankacılık, e-Devlet ve Oyun Platformları Otomatik Hariç</h3>
+            <p>
+              Paket modifikasyonu yalnızca ihtiyaç duyulan bağlantılarda uygulanır. Resmi kurumlar, tüm Türk bankaları ve oyun başlatıcıları yerleşik beyaz liste sayesinde kendi doğal paket yapılarıyla çalışmaya devam eder:
+            </p>
+            <div class="chip-cloud">
+              <span class="domain-chip safe">gov.tr</span>
+              <span class="domain-chip safe">edu.tr</span>
+              <span class="domain-chip safe">ziraatbank.com.tr</span>
+              <span class="domain-chip safe">garantibbva.com.tr</span>
+              <span class="domain-chip safe">isbank.com.tr</span>
+              <span class="domain-chip safe">akbank.com</span>
+              <span class="domain-chip safe">yapikredi.com.tr</span>
+              <span class="domain-chip safe">steampowered.com</span>
+              <span class="domain-chip safe">epicgames.com</span>
+              <span class="domain-chip safe">playvalorant.com</span>
+              <span class="domain-chip">+100 alan adı</span>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3>Türkçe Karakter & Defender Koruması</h3>
+            <p>
+              Kullanıcı adında <code>Ç, ğ, İ, ş, ü</code> varsa paket kendini otomatik güvenli <code>C:\Zapret-TR</code> yoluna taşır ve <code>WinDivert64.sys</code> silinmesin diye Defender klasör istisnasını tanımlar.
+            </p>
+          </div>
+
+          <div class="bento-card">
+            <div class="feature-icon cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Discord Ses + Roblox UDP</h3>
+            <p>
+              Yalnızca tarayıcı girişini değil; Discord ses kanallarını, ekran yayınlarını ve Roblox oyun sunucularına bağlanırken takılan <code>UDP 49152-65535</code> portlarını kesintisiz çalıştırır.
+            </p>
+          </div>
+
+          <div class="bento-card">
+            <div class="feature-icon rose">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </div>
+            <h3>İz Bırakmayan Tam Kaldırma</h3>
+            <p>
+              <code>3_Tamamen_Kaldir.cmd</code> çalıştırıldığında internetinin kesilmemesi için önce DNS ayarların otomatik DHCP'ye döndürülür, ardından tüm servisler ve klasör tamamen silinir.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Step Setup -->
+    <section id="kurulum">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Hızlı Başlangıç</span>
+          <h2>30 Saniyede Kurulum</h2>
+          <p>Karmaşık parametreler veya terminal komutlarıyla uğraşmana gerek yok.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">ADIM 01</span>
+            <h3>ZIP Paketini Çıkart</h3>
+            <p>İndirdiğin <code>Zapret-TR-v1.0.zip</code> arşivini sağ tıklayıp <strong>Klasöre Ayıkla</strong> (örneğin <code>C:\Zapret-TR</code> veya <code>D:\Zapret</code>).</p>
+            <div class="step-code">Zapret-TR-v1.0.zip → Klasöre Ayıkla</div>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">ADIM 02</span>
+            <h3>1_Kalici_Ac.cmd'ye Çift Tıkla</h3>
+            <p>Otomatik açılan Windows Yönetici İzni (UAC) penceresinde <strong>Evet</strong>'e bas. DNSCrypt ve Zapret otomatik kurulur.</p>
+            <div class="step-code">[BASARILI] ZAPRET TR KALICI OLARAK ACILDI!</div>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">ADIM 03</span>
+            <h3>İstediğin Zaman Yönet</h3>
+            <p>Bilgisayar her açıldığında otomatik çalışır. Geçici kapatmak için <code>2_Kapat</code>, tamamen silmek için <code>3_Tamamen_Kaldir</code>'a tıkla.</p>
+            <div class="step-code">Kalıcı • Tek Tık Durdur • Tek Tık Sil</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section id="karsilastirma">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Karşılaştırma</span>
+          <h2>VPN ve Klasik GoodbyeDPI ile Farkı Nedir?</h2>
+          <p>Oyunlarda düşük ping ve yüksek indirme hızı isteyen kullanıcılar için tasarlandı.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Özellik</th>
+                <th class="highlight-col">Zapret TR v1.0</th>
+                <th>Standart VPN</th>
+                <th>Klasik GoodbyeDPI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Oyun Ping Etkisi</strong></td>
+                <td class="highlight-col"><span class="tag-ok">+0 ms (Saf Hat)</span></td>
+                <td><span class="tag-no">+35 ms ile +90 ms</span></td>
+                <td><span class="tag-ok">+0 ms</span></td>
+              </tr>
+              <tr>
+                <td><strong>İndirme & Yayın Hızı</strong></td>
+                <td class="highlight-col"><span class="tag-ok">%100 Tam Hız</span></td>
+                <td><span class="tag-warn">Sunucu Limitli</span></td>
+                <td><span class="tag-ok">%100 Tam Hız</span></td>
+              </tr>
+              <tr>
+                <td><strong>Discord Ses & Roblox UDP Portları</strong></td>
+                <td class="highlight-col"><span class="tag-ok">Tam UDP + QUIC Desteği</span></td>
+                <td><span class="tag-ok">Destekli</span></td>
+                <td><span class="tag-no">Yalnızca TCP (Ses/Oyun Takılır)</span></td>
+              </tr>
+              <tr>
+                <td><strong>195.175.254.2 İSS DNS Yakalama Koruması</strong></td>
+                <td class="highlight-col"><span class="tag-ok">Yerleşik DNSCrypt</span></td>
+                <td><span class="tag-ok">Tünel İçi DNS</span></td>
+                <td><span class="tag-warn">Çoğu İSS'de Ek Ayar Gerekir</span></td>
+              </tr>
+              <tr>
+                <td><strong>Banka, e-Devlet & Oyun Beyaz Listesi</strong></td>
+                <td class="highlight-col"><span class="tag-ok">110+ Alan Adı Hazır</span></td>
+                <td><span class="tag-no">Tüm Trafik Yurt Dışı Görünür</span></td>
+                <td><span class="tag-warn">Manuel Liste Gerekir</span></td>
+              </tr>
+              <tr>
+                <td><strong>Tek Tıkla Anti-Cheat Kapatma & DNS Koruma</strong></td>
+                <td class="highlight-col"><span class="tag-ok">2 Saniyede Temiz Kapanış</span></td>
+                <td><span class="tag-ok">Uygulamadan Kapatılır</span></td>
+                <td><span class="tag-warn">Manuel sc delete Gerekebilir</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ISP Compatibility Matrix -->
+    <section id="iss-uyumluluk">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Operatör Profilleri</span>
+          <h2>Türkiye İSS Uyumluluk Matrisi</h2>
+          <p><code>4_ISS_Modu_Degistir.cmd</code> aracıyla internet servis sağlayıcına özel desync profilini istediğin an seçebilirsin.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>İnternet Servis Sağlayıcı</th>
+                <th>Durum</th>
+                <th>Aktif Desync Stratejisi</th>
+                <th>Profil Seçimi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Türk Telekom / TTNET</strong></td>
+                <td><span class="tag-ok">Tam Uyumlu</span></td>
+                <td class="mono-param">fake,disorder2 • ttl=4 • md5sig + DNSCrypt</td>
+                <td>Varsayılan (Profil 1)</td>
+              </tr>
+              <tr>
+                <td><strong>TurkNet / Millenicom / Netspeed</strong></td>
+                <td><span class="tag-ok">Tam Uyumlu</span></td>
+                <td class="mono-param">fake,disorder2 • ttl=4 • md5sig + DNSCrypt</td>
+                <td>Varsayılan (Profil 1)</td>
+              </tr>
+              <tr>
+                <td><strong>Türksat Kablonet</strong></td>
+                <td><span class="tag-ok">Tam Uyumlu</span></td>
+                <td class="mono-param">fake,disorder2 • ttl=4 + DNSCrypt</td>
+                <td>Varsayılan (Profil 1)</td>
+              </tr>
+              <tr>
+                <td><strong>Turkcell Superonline (Fiber/VDSL)</strong></td>
+                <td><span class="tag-ok">Özel Profil</span></td>
+                <td class="mono-param">fake • md5sig • ttl=3 + DNSCrypt</td>
+                <td><code>4_ISS_Modu_Degistir.cmd</code> → [2]</td>
+              </tr>
+              <tr>
+                <td><strong>Mobil Hotspot (Turkcell / Vodafone / TT)</strong></td>
+                <td><span class="tag-ok">Özel Profil</span></td>
+                <td class="mono-param">multisplit • split-pos=2 + DNSCrypt</td>
+                <td><code>4_ISS_Modu_Degistir.cmd</code> → [4]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="sss">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Merak Edilenler</span>
+          <h2>Sıkça Sorulan Sorular</h2>
+          <p>Güvenlik, performans ve kaldırma işlemleriyle ilgili bilmen gereken her şey.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-question">
+              <span>Windows Defender "WinDivert64.sys" uyarısı verirse ne yapmalıyım?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <code>WinDivert64.sys</code>, hem GoodbyeDPI hem de Zapret'in ağ paketlerini yakalamak için kullandığı Microsoft imzalı resmi açık kaynak çekirdek sürücüsüdür (<code>basil00/WinDivert</code>). Bazı antivirüsler paket yakalama sürücülerini "HackTool/WinDivert" olarak işaretleyebilir. <code>1_Kalici_Ac.cmd</code> kurulum sırasında klasöre otomatik Defender dışlaması ekler; eğer ZIP'i çıkartırken Defender sildiyse <em>Windows Güvenliği → Koruma Geçmişi</em> üzerinden geri yükleyip tekrar çalıştırman yeterlidir.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Servisi kapattığımda veya sildiğimde internetim kesilir mi?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              Hayır! Klasik DNSCrypt kurulumlarında servisi elle sildiğinde ağ bağdaştırıcısı <code>127.0.0.1</code> adresinde kaldığı için internet kopabilir. Zapret TR'deki <code>2_Kapat_Servisi_Sil.cmd</code> ve <code>3_Tamamen_Kaldir.cmd</code> betikleri servisi kaldırırken ağ kartının IPv4 ve IPv6 DNS adreslerini otomatik olarak normal Cloudflare / DHCP ayarına geri döndürür ve DNS önbelleğini temizler.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Paketin içindeki kodlar açık kaynak mı?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              Evet. Tüm <code>.cmd</code> ve <code>.ps1</code> yönetim betikleri düz metin olarak hem ZIP paketinin içinde hem de GitHub deposundaki <code>scripts/</code> dizininde tamamen açıktır. Çekirdek bileşenler resmi <strong>bol-van/zapret</strong> (MIT), <strong>basil00/WinDivert v2.2.2</strong> (LGPLv3) ve <strong>DNSCrypt/dnscrypt-proxy v2.1.21</strong> (ISC) derlemeleridir.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Bilgisayarı yeniden başlattığımda tekrar açmam gerekir mi?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              Hayır. <code>1_Kalici_Ac.cmd</code> bir kez çalıştırıldığında Windows Görev Zamanlayıcı'ya <code>SYSTEM</code> yetkisiyle başlangıç görevi ve otomatik başlayan <code>dnscrypt-proxy</code> servisi ekler. Sen <code>2_Kapat_Servisi_Sil.cmd</code> ile kapatana kadar her açılışta arka planda sessizce çalışır.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Tek Tıkla Özgür ve Hızlı Bağlantıya Geç</h2>
+        <p>Kurulum sihirbazı yok, kayıt yok, hız sınırı yok. ZIP paketini indir, klasöre çıkart ve <code>1_Kalici_Ac.cmd</code> ile anında başlat.</p>
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:14px;">
+          <a href="https://github.com/ormanabi/zapret-tr/releases/download/v1.0.0/Zapret-TR-v1.0.zip" class="btn btn-primary btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Zapret-TR-v1.0.zip İndir (6.24 MB)</span>
+          </a>
+          <a href="https://github.com/ormanabi/zapret-tr/tree/main/scripts" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+            Kaynak Betiklerini İncele
+          </a>
+        </div>
+        <div class="sha-box" id="copy-sha-bottom" title="Kopyalamak için tıkla">
+          SHA-256: 4fffab67368bc6f7e92720a39126cc42cf91bbfb8f606c956ef07e259eb1d254
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#f8fafc;">Zapret TR</strong> — Açık kaynak bileşenler (<a href="https://github.com/bol-van/zapret" target="_blank" rel="noopener" style="color:#34d399;text-decoration:none;">zapret</a>, <a href="https://github.com/DNSCrypt/dnscrypt-proxy" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">dnscrypt-proxy</a>, <a href="https://github.com/basil00/WinDivert" target="_blank" rel="noopener" style="color:#818cf8;text-decoration:none;">WinDivert</a>) üzerine inşa edilmiştir.
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/ormanabi/zapret-tr" target="_blank" rel="noopener">GitHub Deposu</a>
+        <a href="https://github.com/ormanabi/zapret-tr/releases" target="_blank" rel="noopener">Sürümler (Releases)</a>
+        <a href="https://github.com/ormanabi/zapret-tr/issues" target="_blank" rel="noopener">Sorun Bildir</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">SHA-256 doğrulama kodu kopyalandı!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
