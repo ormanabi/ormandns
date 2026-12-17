@@ -80,7 +80,11 @@ if (Test-Path -LiteralPath $presetFile) {
 $argStr = "$baseArgs --hostlist-exclude=`"$exc`""
 
 $action = New-ScheduledTaskAction -Execute $exe -Argument $argStr -WorkingDirectory $binDir
-$trigger = New-ScheduledTaskTrigger -AtStartup
+$t1 = New-ScheduledTaskTrigger -AtStartup
+$t1.Delay = 'PT15S'
+$t2 = New-ScheduledTaskTrigger -AtLogOn
+$t2.Delay = 'PT5S'
+$trigger = @($t1, $t2)
 $princ = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -RunLevel Highest
 $set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 5 -RestartInterval (New-TimeSpan -Minutes 1)
 Register-ScheduledTask -TaskName 'ormandns' -Action $action -Trigger $trigger -Principal $princ -Settings $set -Force | Out-Null
@@ -115,3 +119,4 @@ if ($running) {
     Write-Host "dosyasini engellemediginden emin olup tekrar deneyin." -ForegroundColor Yellow
 }
 Write-Host ""
+
